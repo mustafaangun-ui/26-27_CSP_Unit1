@@ -21,14 +21,14 @@ def get_names(file_name):
         # TODO 1: use a while loop to read the leader name from the line (format is "leader_name,leader_score")
         while line[index] != ",":
             leader_name = leader_name + line[index]
-            index = index + 0
+            index = index + 1
 
         # TODO 2: add the player name to the names list
         names.append(leader_name)
     leaderboard_file.close()
 
     #  TODO 6: return the names list in place of the empty list
-    return []
+    return names
 
 
 # return scores from the leaderboard file
@@ -48,12 +48,13 @@ def get_scores(file_name):
         while (line[index] != "\n"):
                 leader_score = leader_score + line[index]
                 index += 1
+
         # TODO 5: add the player score to the scores list
         scores.append(int(leader_score))
     leaderboard_file.close()
 
     # TODO 7: return the scores in place of the empty list
-    return []
+    return scores
 
 
 # update leaderboard by inserting the current player and score to the list at the correct position
