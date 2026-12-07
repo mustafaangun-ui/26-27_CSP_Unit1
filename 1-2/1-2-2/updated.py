@@ -2,8 +2,7 @@
 #-----import statements-----
 import turtle as trtl
 import random as rand
-import updated as lb
-
+import leaderboard as lb
 
 #-----game configuration----
 spot_color = "pink"
@@ -35,54 +34,13 @@ counter.hideturtle()
 counter.goto(-200, 200)
 
 #-----game functions--------
-def update_score():
-    global score
-    score += 1
-    score_writer.clear()
-    score_writer.write(score, font=font_setup)
-
-def spot_clicked(x, y):
-    global timer_up
-    if timer_up == False:
-        change_position()
-        update_score()
-    else:
-        spot.hideturtle()
-
-def change_position():
-    new_xpos = rand.randint(-200, 200)
-    new_ypos = rand.randint(-150, 150)
-    spot.penup()
-    spot.hideturtle()
-    spot.goto(new_xpos, new_ypos)
-    spot.pendown()
-    spot.showturtle()
-
-def countdown():
-  global timer, timer_up
-  counter.clear()
-  if timer <= 0:
-    counter.write("Time's Up", font=font_setup)
-    timer_up = True
-  else:
-    counter.write("Timer: " + str(timer), font=font_setup)
-    timer -= 1
-    counter.getscreen().ontimer(countdown, counter_interval)
-  if timer <= 0:
-   counter.write("Time's Up", font=font_setup)
-  timer_up = True
-  manage_leaderboard()
-
-# CODE TO ADD
-# Add this function to your game code
-
 # manages the leaderboard for top 5 scorers
 def manage_leaderboard():
 
   global score
   global spot
 
- # get the names and scores from the leaderboard file
+  # get the names and scores from the leaderboard file
   leader_names_list = lb.get_names(leaderboard_file_name)
   leader_scores_list = lb.get_scores(leaderboard_file_name)
 
@@ -93,6 +51,41 @@ def manage_leaderboard():
 
   else:
     lb.draw_leaderboard(False, leader_names_list, leader_scores_list, spot, score)
+
+def update_score():
+    global score
+    score += 1
+    score_writer.clear()
+    score_writer.write(score, font=font_setup)
+
+def change_position():
+    new_xpos = rand.randint(-200, 200)
+    new_ypos = rand.randint(-150, 150)
+    spot.penup()
+    spot.hideturtle()
+    spot.goto(new_xpos, new_ypos)
+    spot.pendown()
+    spot.showturtle()
+
+def spot_clicked(x, y):
+    global timer_up
+    if timer_up == False:
+        change_position()
+        update_score()
+    else:
+        spot.hideturtle()
+
+def countdown():
+  global timer, timer_up
+  counter.clear()
+  if timer <= 0:
+    counter.write("Time's Up", font=font_setup)
+    timer_up = True
+    manage_leaderboard()
+  else:
+    counter.write("Timer: " + str(timer), font=font_setup)
+    timer -= 1
+    counter.getscreen().ontimer(countdown, counter_interval)
 
 
 #-----events---------------
